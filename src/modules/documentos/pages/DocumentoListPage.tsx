@@ -32,12 +32,13 @@ const DocumentoListPage = () => {
                 <TableHeader>Abreviatura</TableHeader>
                 <TableHeader>Longitud</TableHeader>
                 <TableHeader>Solo Números</TableHeader>
+                <TableHeader>País</TableHeader>
               </TableRow>
             </TableHead>
             <TableBody>
               {documentos.filter(d => d.activo).length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                  <TableCell colSpan={6} className="text-center py-6 text-gray-500">
                     No hay documentos activos.
                   </TableCell>
                 </TableRow>
@@ -61,6 +62,7 @@ const DocumentoListPage = () => {
                         <span className="text-gray-500">No</span>
                       )}
                     </TableCell>
+                    <TableCell>{doc.pais}</TableCell>
                   </TableRow>
                 ))
               )}
@@ -83,12 +85,13 @@ const DocumentoListPage = () => {
                 <TableHeader>Abreviatura</TableHeader>
                 <TableHeader>Longitud</TableHeader>
                 <TableHeader>Solo Números</TableHeader>
+                <TableHeader>País</TableHeader>
               </TableRow>
             </TableHead>
             <TableBody>
               {documentos.filter(d => !d.activo).length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-6 text-gray-500">
+                  <TableCell colSpan={6} className="text-center py-6 text-gray-500">
                     No hay documentos inactivos.
                   </TableCell>
                 </TableRow>
@@ -112,6 +115,7 @@ const DocumentoListPage = () => {
                         <span className="text-gray-400">No</span>
                       )}
                     </TableCell>
+                    <TableCell className="text-gray-400">{doc.pais}</TableCell>
                   </TableRow>
                 ))
               )}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useBeneficiarios } from '../hooks/useBeneficiarios';
+import { useDocumentos } from '../../documentos/hooks/useDocumentos';
 import { Button, Card, Table, TableHead, TableBody, TableRow, TableHeader, TableCell } from '../../../core/components';
 
 interface ConfirmationModalProps {
@@ -32,6 +33,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({ isOpen, onClose, 
 const BeneficiarioListPage = () => {
     //? Usamos el Hook para traer la lógica (Datos, Carga, Eliminación)
     const { beneficiarios, loading, error, removeBeneficiario } = useBeneficiarios();
+    const { documentos } = useDocumentos();
     const [deleteId, setDeleteId] = useState<number | null>(null);
 
     const checkDelete = (id?: number) => {
@@ -43,6 +45,12 @@ const BeneficiarioListPage = () => {
             await removeBeneficiario(deleteId);
             setDeleteId(null);
         }
+    };
+
+    const getNombreDocumento = (id: number, nombreBackend?: string) => {
+        if (nombreBackend && nombreBackend !== 'Desconocido') return nombreBackend;
+        const doc = documentos.find(d => d.id === id);
+        return doc ? doc.abreviatura : 'DNI';
     };
 
     if (loading) return <div className="flex justify-center p-10 text-blue-600 font-medium italic">Cargando beneficiarios...</div>;
@@ -67,7 +75,7 @@ const BeneficiarioListPage = () => {
                     <TableHead>
                         <TableRow>
                             <TableHeader>Nombre Completo</TableHeader>
-                            <TableHeader>Documento</TableHeader>
+                            <TableHeader>Tipo</TableHeader>
                             <TableHeader>N° Documento</TableHeader>
                             <TableHeader className="text-center">Acciones</TableHeader>
                         </TableRow>
@@ -87,7 +95,7 @@ const BeneficiarioListPage = () => {
                                     </TableCell>
                                     <TableCell>
                                         <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">
-                                            {b.tipoDocumento || b.documentoIdentidadId}
+                                            {getNombreDocumento(b.documentoIdentidadId, b.tipoDocumento)}
                                         </span>
                                     </TableCell>
                                     <TableCell className="font-mono text-gray-600">{b.numeroDocumento}</TableCell>
